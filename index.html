@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoTikTok - Edits Profissionais para TikTok</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            color: #666;
+        }
+
+        .upload-area {
+            border: 2px dashed #ccc;
+            border-radius: 10px;
+            padding: 30px;
+            cursor: pointer;
+            transition: border-color 0.3s ease;
+        }
+
+        .upload-area:hover {
+            border-color: #ff4d6d;
+        }
+
+        #file-input {
+            display: none;
+        }
+
+        .btn {
+            background-color: #ff4d6d;
+            color: #fff;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background-color: #e63654;
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        #status-message {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #4CAF50; /* Cor verde para sucesso */
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>AutoTikTok</h1>
+        <p>A ferramenta que gera edits profissionais para o seu TikTok em segundos. É só subir o vídeo e deixar a mágica acontecer!</p>
+
+        <div class="upload-area" id="upload-area">
+            <p>Clique ou arraste um vídeo para começar</p>
+        </div>
+
+        <input type="file" id="file-input" accept="video/*">
+
+        <button class="btn" id="generate-btn">Gerar meu Edit!</button>
+        
+        <p id="status-message"></p>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('file-input');
+        const generateBtn = document.getElementById('generate-btn');
+        const uploadArea = document.getElementById('upload-area');
+        const statusMessage = document.getElementById('status-message');
+
+        // Adiciona um evento para o clique na área de upload
+        uploadArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        // Adiciona um evento para quando o arquivo é selecionado
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files.length > 0) {
+                const fileName = fileInput.files[0].name;
+                uploadArea.innerHTML = `<p>Arquivo selecionado: <b>${fileName}</b></p>`;
+                generateBtn.style.display = 'block'; // Mostra o botão após selecionar o arquivo
+            }
+        });
+
+        // Adiciona um evento para o clique no botão de gerar
+        generateBtn.addEventListener('click', () => {
+            const videoFile = fileInput.files[0];
+
+            if (!videoFile) {
+                statusMessage.textContent = 'Por favor, selecione um vídeo primeiro!';
+                statusMessage.style.color = '#ff4d6d'; // Cor de erro
+                return;
+            }
+
+            // Simulação de upload e processamento
+            statusMessage.textContent = 'Processando... Isso pode levar alguns minutos!';
+            statusMessage.style.color = '#ff4d6d'; // Cor de processamento
+
+            // Aqui é onde você faria o envio real para o servidor usando fetch() ou Axios.
+            // A API de device_actions não tem essa funcionalidade, então vamos
+            // focar em te mostrar como a lógica do JavaScript funciona para
+            // o seu site.
+
+            // Exemplo de como seria o envio para um servidor:
+            /*
+            const formData = new FormData();
+            formData.append('video', videoFile);
+
+            fetch('/api/process-video', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                // Sucesso! A resposta do servidor viria aqui.
+                statusMessage.textContent = 'Edit gerado com sucesso! Link para download: ' + data.downloadLink;
+                statusMessage.style.color = '#4CAF50';
+            })
+            .catch(error => {
+                // Algo deu errado.
+                statusMessage.textContent = 'Erro ao processar o vídeo. Tente novamente.';
+                statusMessage.style.color = '#f44336';
+                console.error('Error:', error);
+            });
+            */
+            
+            // Neste momento, apenas para mostrar a lógica, vamos simular um sucesso após um tempo.
+            setTimeout(() => {
+                statusMessage.textContent = 'Edit gerado com sucesso! 🎉';
+                statusMessage.style.color = '#4CAF50';
+            }, 3000); // 3 segundos para simular o processamento
+        });
+
+    </script>
+
+</body>
+</html>
